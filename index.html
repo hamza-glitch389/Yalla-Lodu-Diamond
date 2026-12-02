@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yalla Ludo Premium Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #090909;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.42), rgba(0,0,0,0.55)),
+        url("yalla.webp");
+    background-size: cover;
+    background-position: center 10%;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    background: rgba(18,18,18,0.22);
+    border-bottom: 1px solid rgba(197,165,104,0.55);
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+    backdrop-filter: blur(2px);
+}
+
+.logo {
+    color: #e5c780;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.admin-btn {
+    background: rgba(0,0,0,0.15);
+    border: 1px solid #c5a568;
+    color: #e5c780;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.main {
+    width: 100%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* VERIFICATION */
+
+.verify-section {
+    width: 100%;
+    max-width: 440px;
+    margin-bottom: 38px;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.heading h2 {
+    color: #e5c780;
+    font-size: 20px;
+}
+
+.help {
+    background: rgba(0,0,0,0.15);
+    border: 1px solid #c5a568;
+    color: #e5c780;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.link {
+    background: rgba(0,0,0,0.15);
+    border: 1px solid #c5a568;
+    color: #e5c780;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.id-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(21,21,21,0.38);
+    border: 1px solid rgba(128,104,61,0.9);
+    padding: 12px;
+    height: 68px;
+    border-radius: 5px;
+    backdrop-filter: blur(3px);
+}
+
+/* YALLA LUDO IMAGE */
+
+.game-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #c5a568;
+}
+
+.game-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.id-box input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 17px;
+}
+
+.id-box input::placeholder {
+    color: #ddd;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 35px 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.ok-btn {
+    height: 55px;
+    background: linear-gradient(135deg,#e8d09a,#b08a4b);
+    color: #15110a;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ok-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.or {
+    color: #fff0c8;
+    text-align: center;
+}
+
+.app-btn {
+    height: 55px;
+    background: rgba(23,23,23,0.38);
+    color: #e4c789;
+    border: 1px solid #b18d52;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(3px);
+}
+
+#message {
+    color: #ffe2a0;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* PLAYER PROFILE */
+
+#result {
+    display: none;
+    background: rgba(7,60,64,0.62);
+    border: 1px solid #20a5a2;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: blur(4px);
+}
+
+.profile-photo {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #65d4cb;
+    background: #111;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-label {
+    color: #b9e5df;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.profile-id {
+    color: #b8d7d3;
+    font-size: 13px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+#playerName {
+    color: #ffffff;
+    font-size: 20px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+/* PACKAGES */
+
+.packages {
+    display: none;
+    width: 100%;
+}
+
+.package-heading {
+    border-bottom: 1px solid rgba(85,69,44,0.8);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.package-heading h2 {
+    color: #e5c780;
+    font-size: 23px;
+}
+
+.package-heading p {
+    color: #eee;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.package-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+.package {
+    background: linear-gradient(
+        115deg,
+        rgba(27,27,27,0.48),
+        rgba(16,16,16,0.48)
+    );
+    border: 1px solid rgba(101,80,47,0.9);
+    border-radius: 9px;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    transition: .2s;
+    backdrop-filter: blur(3px);
+}
+
+.package:hover {
+    border-color: #e5c780;
+    transform: translateY(-2px);
+}
+
+.package-name {
+    color: #e4d2a8;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.diamond {
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.price {
+    color: #ffe0a0;
+    font-size: 15px;
+    margin-top: 9px;
+}
+
+.buy-btn {
+    background: linear-gradient(135deg,#e8d09a,#b08a4b);
+    color: #17120a;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.empty {
+    color: #fff;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #ddd;
+    padding: 30px;
+    font-size: 12px;
+    background: rgba(0,0,0,0.12);
+}
+
+/* HORSE ANIMATION */
+
+#processing {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,10,.97);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.horse-track {
+    width: 180px;
+    height: 55px;
+    position: relative;
+    overflow: hidden;
+}
+
+.horse {
+    position: absolute;
+    left: -45px;
+    font-size: 32px;
+    animation: runHorse 2.5s linear infinite,
+               bounce .4s ease-in-out infinite alternate;
+}
+
+@keyframes runHorse {
+    from {left:-45px;}
+    to {left:185px;}
+}
+
+@keyframes bounce {
+    from {transform:translateY(2px);}
+    to {transform:translateY(-4px);}
+}
+
+.loading-title {
+    color: #e5c789;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+@media(max-width:650px) {
+    body {
+        background-position: center 58%;
+        background-attachment: scroll;
+    }
+
+    header {
+        padding: 0 15px;
+        background: rgba(18,18,18,0.18);
+    }
+
+    .main {
+        padding: 22px 14px;
+    }
+
+    .verify-section {
+        max-width: 100%;
+    }
+
+    .heading h2 {
+        font-size: 18px;
+    }
+
+    .package-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .package {
+        padding: 15px;
+    }
+
+    .buy-btn {
+        padding: 10px 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ YALLA LUDO</div>
+    <button class="admin-btn" onclick="openAdmin()">⚙ </button>
+</header>
+
+<div class="main">
+
+    <div class="verify-section">
+
+        <div class="heading">
+            <h2>1. User ID Verification</h2>
+            <button class="help" onclick="showHelp()">?</button>
+            <button class="link" onclick="showLink()">+ Link</button>
+        </div>
+
+        <div class="id-box">
+
+            <div class="game-icon">
+                <img src="yalla.webp" alt="Yalla Ludo">
+            </div>
+
+            <input type="text" id="playerID"
+            placeholder="Please enter user ID">
+        </div>
+
+        <div class="actions">
+
+            <button class="ok-btn" id="verifyBtn"
+            onclick="verifyPlayer()">OK</button>
+
+            <div class="or">or</div>
+
+            <button class="app-btn" onclick="getAppID()">
+                Get ID from<br> APP
+            </button>
+
+        </div>
+
+        <div id="message"></div>
+
+        <div id="result">
+
+            <img id="playerPhoto" class="profile-photo"
+            src="" alt="Player Picture">
+
+            <div class="profile-info">
+
+                <p class="profile-label">PLAYER ID</p>
+                <p class="profile-id" id="verifiedID"></p>
+
+                <p class="profile-label" style="margin-top:10px">
+                    PLAYER NAME
+                </p>
+
+                <h2 id="playerName"></h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="packages" id="packages">
+
+        <div class="package-heading">
+            <h2>Packages</h2>
+            
+        </div>
+
+        <div class="package-list" id="packageList"></div>
+
+    </div>
+
+</div>
+
+<footer>
+    YALLA LUDO PREMIUM STORE<br><br>
+    ©️ 2026 ALL RIGHTS RESERVED
+</footer>
+
+<div id="processing">
+
+    <div class="horse-track">
+        <div class="horse">🐎</div>
+    </div>
+
+    <div class="loading-title">
+        Processing Your Account...
+    </div>
+
+</div>
+
+<script>
+
+let verifiedPlayer = null;
+
+function openAdmin() {
+    location.href = "admin.html";
+}
+
+function showHelp() {
+    alert("Enter your User ID and press OK.");
+}
+
+function showLink() {
+    alert("Please enter your User ID to continue.");
+}
+
+function getAppID() {
+    alert("Open your Yalla Ludo App and find your User ID.");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    })[c]);
+}
+
+// SUPPORT OLD AND NEW PLAYER RECORDS
+
+function normalizePlayer(player) {
+    if (typeof player === "string") {
+        return {
+            name: player,
+            photo: ""
+        };
+    }
+
+    return {
+        name: player?.name || "",
+        photo: player?.photo || ""
+    };
+}
+
+// VERIFY PLAYER
+
+function verifyPlayer() {
+
+    const id = document.getElementById("playerID").value.trim();
+
+    const message = document.getElementById("message");
+    const result = document.getElementById("result");
+    const packages = document.getElementById("packages");
+    const processing = document.getElementById("processing");
+    const button = document.getElementById("verifyBtn");
+
+    result.style.display = "none";
+    packages.style.display = "none";
+    message.innerText = "";
+    verifiedPlayer = null;
+
+    sessionStorage.removeItem("yallaVerifiedPlayer");
+
+    if (!id) {
+        message.innerText = "Please enter your User ID!";
+        return;
+    }
+
+    button.disabled = true;
+    processing.style.display = "flex";
+
+    setTimeout(() => {
+
+        let players = {};
+
+        try {
+            players = JSON.parse(
+                localStorage.getItem("yallaPlayers") || "{}"
+            );
+        } catch (error) {
+            players = {};
+        }
+
+        processing.style.display = "none";
+        button.disabled = false;
+
+        if (players[id]) {
+
+            const player = normalizePlayer(players[id]);
+
+            if (!player.name) {
+                message.innerText = "Player record is incomplete.";
+                return;
+            }
+
+            if (!player.photo) {
+                message.innerText =
+                    "Player picture is missing. Please contact Admin.";
+                return;
+            }
+
+            verifiedPlayer = {
+                id: id,
+                name: player.name,
+                photo: player.photo
+            };
+
+            try {
+                sessionStorage.setItem(
+                    "yallaVerifiedPlayer",
+                    JSON.stringify(verifiedPlayer)
+                );
+            } catch (error) {
+                verifiedPlayer = null;
+                message.innerText =
+                    "Unable to continue. Please try again.";
+                return;
+            }
+
+            document.getElementById("verifiedID").innerText = id;
+
+            document.getElementById("playerName").innerText =
+                player.name;
+
+            document.getElementById("playerPhoto").src =
+                player.photo;
+
+            result.style.display = "flex";
+
+        
+
+            showPackages();
+
+        } else {
+
+            message.innerText =
+                "User ID not found in Admin records.";
+
+        }
+
+    }, 1500);
+}
+
+// SHOW PACKAGES
+
+function showPackages() {
+
+    const list = document.getElementById("packageList");
+
+    let packages = [];
+
+    try {
+        packages = JSON.parse(
+            localStorage.getItem("yallaPackages") || "null"
+        );
+    } catch (error) {
+        packages = null;
+    }
+
+    if (packages === null) {
+
+        packages = [
+            {name:"Starter Pack",diamonds:"100",price:"200"},
+            {name:"Basic Pack",diamonds:"250",price:"500"},
+            {name:"Popular Pack",diamonds:"500",price:"1000"},
+            {name:"Premium Pack",diamonds:"1000",price:"2000"},
+            {name:"Mega Pack",diamonds:"2000",price:"3000"}
+        ];
+
+        localStorage.setItem(
+            "yallaPackages",
+            JSON.stringify(packages)
+        );
+    }
+
+    list.innerHTML = "";
+
+    if (!Array.isArray(packages) || packages.length === 0) {
+        list.innerHTML =
+            '<div class="empty">No packages available.</div>';
+    }
+
+    packages.forEach((item,index) => {
+
+        list.innerHTML += `
+        <div class="package">
+
+            <div>
+                <div class="package-name">
+                    ${escapeHTML(item.name)}
+                </div>
+
+                <div class="diamond">
+                    💎 ${escapeHTML(item.diamonds)} Diamonds
+                </div>
+
+                <div class="price">
+                    Rs. ${escapeHTML(item.price)}
+                </div>
+            </div>
+
+            <button class="buy-btn"
+            onclick="buyPackage(${index})">
+                BUY NOW
+            </button>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("packages").style.display = "block";
+}
+
+// BUY PACKAGE
+
+function buyPackage(index) {
+
+    if (!verifiedPlayer) {
+        alert("Please verify your User ID first!");
+        return;
+    }
+
+    const packages = JSON.parse(
+        localStorage.getItem("yallaPackages") || "[]"
+    );
+
+    const item = packages[index];
+
+    if (!item) {
+        alert("Package not found!");
+        return;
+    }
+
+    const order = {
+        id: verifiedPlayer.id,
+        playerName: verifiedPlayer.name,
+        photo: verifiedPlayer.photo,
+        packageName: item.name,
+        diamonds: item.diamonds,
+        price: item.price
+    };
+
+    try {
+        sessionStorage.setItem(
+            "yallaVerifiedPlayer",
+            JSON.stringify(verifiedPlayer)
+        );
+
+        sessionStorage.setItem(
+            "yallaOrder",
+            JSON.stringify(order)
+        );
+
+        sessionStorage.setItem("yallaOrderPhoto", verifiedPlayer.photo);
+
+    } catch (error) {
+        alert("Unable to save order details. Please try again.");
+        return;
+    }
+
+    const params = new URLSearchParams({
+        id: order.id,
+        playerName: order.playerName,
+        packageName: order.packageName,
+        diamonds: order.diamonds,
+        price: order.price
+    });
+
+    location.href = "purchase.html?" + params.toString();
+}
+
+// RESET VERIFICATION IF ID CHANGES
+
+document.getElementById("playerID").addEventListener("input", function() {
+
+    verifiedPlayer = null;
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("packages").style.display = "none";
+    document.getElementById("message").innerText = "";
+
+    sessionStorage.removeItem("yallaVerifiedPlayer");
+    sessionStorage.removeItem("yallaOrder");
+    sessionStorage.removeItem("yallaOrderPhoto");
+
+});
+
+</script>
+
+</body>
+</html>

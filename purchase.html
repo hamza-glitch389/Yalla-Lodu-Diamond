@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yalla Ludo Premium Purchase</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #090d1b;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.48)),
+        url("yalla.webp");
+    background-size: cover;
+    background-position: center 10%;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+header {
+    height: 70px;
+    background: rgba(16,23,43,0.20);
+    border-bottom: 1px solid rgba(197,169,245,0.45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    backdrop-filter: blur(2px);
+}
+
+.logo {
+    color: #f0dcff;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.header-label {
+    color: #e0d0ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.page-title {
+    color: #f0dcff;
+    font-size: 25px;
+    margin-bottom: 22px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* SMALL SETTINGS BUTTON */
+
+.settings-wrap {
+    position: fixed;
+    top: 83px;
+    right: 12px;
+    z-index: 500;
+}
+
+.settings-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(197,169,245,.8);
+    background: rgba(20,20,35,.72);
+    color: #f0dcff;
+    font-size: 17px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+
+.settings-panel {
+    display: none;
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 155px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(18,20,38,.96);
+    border: 1px solid rgba(197,169,245,.65);
+    box-shadow: 0 8px 25px rgba(0,0,0,.4);
+    backdrop-filter: blur(8px);
+}
+
+.settings-panel.show {
+    display: block;
+}
+
+.settings-heading {
+    color: #f0dcff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.setting-option {
+    width: 100%;
+    padding: 9px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(150,130,190,.45);
+    background: rgba(255,255,255,.05);
+    color: #eee;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.setting-option.active {
+    background: rgba(67,150,110,.25);
+    border-color: #70d9a0;
+    color: #9dffc2;
+}
+
+.setting-option.off-active {
+    background: rgba(160,65,80,.25);
+    border-color: #e47c91;
+    color: #ffb7c5;
+}
+
+.settings-status {
+    color: #cfc5e4;
+    font-size: 10px;
+    margin-top: 9px;
+    text-align: center;
+}
+
+/* PLAYER INFORMATION */
+
+.player-card {
+    background:
+        radial-gradient(circle at 50% 0%,rgba(0,214,200,.13),transparent 45%),
+        linear-gradient(145deg,rgba(16,44,53,.48),rgba(16,23,43,.42));
+    border: 1px solid rgba(32,169,166,.85);
+    border-radius: 17px;
+    padding: 27px 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2),
+                inset 0 0 25px rgba(0,190,180,.04);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(3px);
+}
+
+.player-card:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#4ce7d5,transparent);
+}
+
+.player-top-label {
+    color: #8ff9ed;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.profile-circle {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    border: 3px solid #43d9d0;
+    background: linear-gradient(135deg,#174a53,#18283b);
+    margin: 0 auto 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 0 0 6px rgba(67,217,208,.09),
+                0 0 25px rgba(39,212,200,.2);
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.profile-placeholder {
+    font-size: 43px;
+    color: #b9fff7;
+}
+
+.player-data {
+    max-width: 440px;
+    margin: auto;
+    text-align: left;
+}
+
+.player-label {
+    color: #a5f1e9;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.8px;
+    margin-bottom: 7px;
+}
+
+.player-id-box {
+    background: rgba(5,16,29,.35);
+    border: 1px solid rgba(40,124,133,.85);
+    border-radius: 7px;
+    padding: 10px 13px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-id {
+    color: #e0fffb;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.id-tag {
+    color: #8fffee;
+    font-size: 9px;
+    white-space: nowrap;
+    letter-spacing: 1px;
+}
+
+.player-name-box {
+    background: linear-gradient(100deg,rgba(18,75,78,.42),rgba(14,39,53,.42));
+    border: 1px solid rgba(43,170,165,.85);
+    border-radius: 9px;
+    padding: 15px;
+    box-shadow: inset 0 0 18px rgba(0,200,190,.05);
+}
+
+.player-name {
+    color: #fff0c9;
+    font-size: 27px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.verified {
+    color: #9affd2;
+    font-size: 10px;
+    margin-top: 17px;
+    letter-spacing: .5px;
+}
+
+/* PACKAGE */
+
+.package-card {
+    background: linear-gradient(135deg,rgba(37,32,59,.48),rgba(21,23,44,.48));
+    border: 1px solid rgba(156,123,206,.85);
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(3px);
+}
+
+.package-card:after {
+    content: "💎";
+    position: absolute;
+    right: 15px;
+    top: 25px;
+    font-size: 65px;
+    opacity: .18;
+}
+
+.package-label {
+    color: #e0d0ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.package-name {
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.diamond-count {
+    color: #fff0c9;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.diamond-count span {
+    font-size: 16px;
+}
+
+.diamond-caption {
+    color: #d3c5f5;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.price-area {
+    border-top: 1px solid rgba(81,68,111,.85);
+    margin-top: 22px;
+    padding-top: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.price-label {
+    color: #e0d5fa;
+    font-size: 13px;
+}
+
+.price-value {
+    color: #fff0c9;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+/* PAYMENT METHODS */
+
+.payment-section {
+    margin-top: 28px;
+}
+
+.payment-title {
+    color: #f0dcff;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.payment-subtitle {
+    color: #e0d8ee;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.payment-list {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 10px;
+}
+
+.payment {
+    background: rgba(20,26,48,.38);
+    border: 1px solid rgba(72,67,108,.9);
+    border-radius: 10px;
+    padding: 13px 7px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+    min-width: 0;
+    backdrop-filter: blur(3px);
+}
+
+.payment:hover {
+    border-color: #c5a9f5;
+    transform: translateY(-2px);
+}
+
+.payment.selected {
+    background: rgba(55,43,85,.65);
+    border: 2px solid #c5a9f5;
+}
+
+.payment-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.payment-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.payment h3 {
+    color: #f0e5ff;
+    font-size: 12px;
+}
+
+.payment p {
+    color: #d0c6e5;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+/* BUTTONS */
+
+.continue-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#d8c2ff,#9d7ad5);
+    color: #171127;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #b69be7;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.15);
+    color: #f0dcff;
+    cursor: pointer;
+}
+
+.note {
+    text-align: center;
+    color: #e0d8ee;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 17px;
+    text-shadow: 0 1px 5px rgba(0,0,0,.8);
+}
+
+.error {
+    display: none;
+    background: rgba(53,27,39,.75);
+    border: 1px solid #a64e69;
+    color: #ffb9ca;
+    padding: 16px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    backdrop-filter: blur(3px);
+}
+
+@media(max-width:600px) {
+    body {
+        background-position: center 58%;
+        background-attachment: scroll;
+    }
+
+    header {
+        padding: 0 15px;
+        background: rgba(16,23,43,0.16);
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 13px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .player-card {
+        padding: 23px 14px;
+    }
+
+    .profile-circle {
+        width: 108px;
+        height: 108px;
+    }
+
+    .player-data {
+        width: 100%;
+    }
+
+    .player-name {
+        font-size: 24px;
+    }
+
+    .package-card {
+        padding: 20px;
+    }
+
+    .diamond-count {
+        font-size: 27px;
+    }
+
+    .payment-list {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding-bottom: 8px;
+    }
+
+    .payment {
+        flex: 0 0 120px;
+    }
+
+    .settings-wrap {
+        top: 78px;
+        right: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ YALLA LUDO</div>
+    <div class="header-label">PURCHASE</div>
+</header>
+
+<!-- SMALL SETTINGS CONTROL -->
+
+<div class="settings-wrap">
+
+    <button class="settings-btn" onclick="toggleSettings()" aria-label="Settings">
+        ⚙
+    </button>
+
+    <div class="settings-panel" id="settingsPanel">
+
+        <div class="settings-heading">PAYMENT STATUS</div>
+
+        <button class="setting-option" id="onOption"
+        onclick="setPaymentMode('ON')">
+            ● ON
+        </button>
+
+        <button class="setting-option" id="offOption"
+        onclick="setPaymentMode('OFF')">
+            ● OFF
+        </button>
+
+        <div class="settings-status" id="settingsStatus">
+            Mode: ON
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2 class="page-title">Confirm Your Purchase</h2>
+
+    <div class="error" id="errorBox">
+        Order details are missing. Please go back and verify your Player ID again.
+        <br><br>
+        <button class="back-btn" onclick="location.href='index.html'">
+            BACK TO STORE
+        </button>
+    </div>
+
+    <!-- PLAYER INFORMATION -->
+
+    <div class="player-card" id="playerCard">
+
+        <div class="player-top-label">
+            ✦ PLAYER ACCOUNT DETAILS
+        </div>
+
+        <div class="profile-circle">
+
+            <div class="profile-placeholder" id="photoPlaceholder">
+                👤
+            </div>
+
+            <img id="profileImage" alt="Player Profile">
+
+        </div>
+
+        <div class="player-data">
+
+            <div class="player-label">PLAYER ID</div>
+
+            <div class="player-id-box">
+                <div class="player-id" id="playerID">-</div>
+                <div class="id-tag">ACCOUNT ID</div>
+            </div>
+
+            <div class="player-label">PLAYER NAME</div>
+
+            <div class="player-name-box">
+                <div class="player-name" id="playerName">-</div>
+            </div>
+
+        </div>
+
+        <div class="verified">
+        
+        </div>
+
+    </div>
+
+    <!-- SELECTED PACKAGE -->
+
+    <div class="package-card" id="packageCard">
+
+        <div class="package-label">
+            ✦ YOUR SELECTED PACKAGE
+        </div>
+
+        <div class="package-name" id="packageName">
+            Diamond Package
+        </div>
+
+        <div class="diamond-count">
+            💎 <span id="diamonds">0</span>
+        </div>
+
+        <div class="diamond-caption">DIAMONDS</div>
+
+        <div class="price-area">
+            <div class="price-label">PACKAGE PRICE</div>
+            <div class="price-value" id="price">Rs. 0</div>
+        </div>
+
+    </div>
+
+    <!-- PAYMENT METHODS -->
+
+    <div class="payment-section" id="paymentSection">
+
+        <h2 class="payment-title">Select Payment Method</h2>
+
+        <p class="payment-subtitle">
+            Choose one payment option to continue
+        </p>
+
+        <div class="payment-list">
+
+            <div class="payment" onclick="selectPayment('JazzCash',this)">
+                <div class="payment-icon">
+                    <img src="jazz.png" alt="JazzCash">
+                </div>
+                <h3>JazzCash</h3>
+                <p>Mobile Wallet</p>
+            </div>
+
+            <div class="payment" onclick="selectPayment('Easypaisa',this)">
+                <div class="payment-icon">
+                    <img src="easy.png" alt="Easypaisa">
+                </div>
+                <h3>Easypaisa</h3>
+                <p>Mobile Wallet</p>
+            </div>
+
+            <div class="payment" onclick="selectPayment('Bank Transfer',this)">
+                <div class="payment-icon">
+                    <img src="bank.png" alt="Bank Transfer">
+                </div>
+                <h3>Bank Transfer</h3>
+                <p>Bank Payment</p>
+            </div>
+
+            <div class="payment" onclick="selectPayment('SadaPay',this)">
+                <div class="payment-icon">
+                    <img src="sada.png" alt="SadaPay">
+                </div>
+                <h3>SadaPay</h3>
+                <p>Digital Wallet</p>
+            </div>
+
+            <div class="payment" onclick="selectPayment('NayaPay',this)">
+                <div class="payment-icon">
+                    <img src="naya.png" alt="NayaPay">
+                </div>
+                <h3>NayaPay</h3>
+                <p>Digital Wallet</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="continue-btn" id="continueBtn"
+    onclick="continuePayment()">
+        CONTINUE TO PAYMENT →
+    </button>
+
+    <button class="back-btn" onclick="location.href='index.html'">
+        ← BACK TO STORE
+    </button>
+
+   
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(location.search);
+
+let order = null;
+let selectedMethod = "";
+
+// PAYMENT MODE: DEFAULT ON
+
+let paymentMode = localStorage.getItem("yallaPaymentMode") || "ON";
+
+if (paymentMode !== "ON" && paymentMode !== "OFF") {
+    paymentMode = "ON";
+}
+
+// SETTINGS PANEL
+
+function toggleSettings() {
+    document.getElementById("settingsPanel").classList.toggle("show");
+}
+
+function setPaymentMode(mode) {
+
+    paymentMode = mode;
+
+    localStorage.setItem("yallaPaymentMode", mode);
+
+    updateSettingsDisplay();
+
+    document.getElementById("settingsPanel").classList.remove("show");
+}
+
+function updateSettingsDisplay() {
+
+    const onButton = document.getElementById("onOption");
+    const offButton = document.getElementById("offOption");
+    const status = document.getElementById("settingsStatus");
+
+    onButton.classList.remove("active");
+    offButton.classList.remove("off-active");
+
+    if (paymentMode === "ON") {
+        onButton.classList.add("active");
+        status.innerText = "Mode: ON";
+    } else {
+        offButton.classList.add("off-active");
+        status.innerText = "Mode: OFF";
+    }
+}
+
+updateSettingsDisplay();
+
+// CLOSE SETTINGS WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", function(event) {
+
+    const wrap = document.querySelector(".settings-wrap");
+
+    if (!wrap.contains(event.target)) {
+        document.getElementById("settingsPanel").classList.remove("show");
+    }
+
+});
+
+// LOAD ORDER FROM SESSION STORAGE
+
+try {
+    order = JSON.parse(sessionStorage.getItem("yallaOrder") || "null");
+} catch(error) {
+    order = null;
+}
+
+// FALLBACK FOR OLDER ORDER DATA
+
+if (!order) {
+    order = {
+        id: params.get("id") || "",
+        playerName: params.get("playerName") || "",
+        packageName: params.get("packageName") || "",
+        diamonds: params.get("diamonds") || "",
+        price: params.get("price") || "",
+        photo: sessionStorage.getItem("yallaOrderPhoto") || ""
+    };
+}
+
+// GET VERIFIED PLAYER PHOTO IF NEEDED
+
+if (order && !order.photo) {
+    try {
+        const player = JSON.parse(
+            sessionStorage.getItem("yallaVerifiedPlayer") || "null"
+        );
+
+        if (player && player.id === order.id) {
+            order.photo = player.photo || "";
+        }
+    } catch(error) {}
+}
+
+// DISPLAY ORDER
+
+function displayOrder() {
+
+    if (
+        !order ||
+        !order.id ||
+        !order.playerName ||
+        !order.packageName ||
+        !order.diamonds ||
+        !order.price ||
+        !order.photo
+    ) {
+        document.getElementById("errorBox").style.display = "block";
+        document.getElementById("playerCard").style.display = "none";
+        document.getElementById("packageCard").style.display = "none";
+        document.getElementById("paymentSection").style.display = "none";
+        document.getElementById("continueBtn").style.display = "none";
+        return;
+    }
+
+    document.getElementById("playerID").innerText = order.id;
+
+    document.getElementById("playerName").innerText =
+        order.playerName;
+
+    document.getElementById("packageName").innerText =
+        order.packageName;
+
+    document.getElementById("diamonds").innerText =
+        order.diamonds;
+
+    document.getElementById("price").innerText =
+        "Rs. " + order.price;
+
+    const img = document.getElementById("profileImage");
+
+    img.src = order.photo;
+    img.style.display = "block";
+
+    document.getElementById("photoPlaceholder").style.display = "none";
+
+    sessionStorage.setItem("yallaOrder", JSON.stringify(order));
+    sessionStorage.setItem("yallaOrderPhoto", order.photo);
+}
+
+displayOrder();
+
+// PAYMENT SELECTION
+
+function selectPayment(method, element) {
+
+    document.querySelectorAll(".payment").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+    selectedMethod = method;
+}
+
+// CONTINUE TO PROCESSING
+
+function continuePayment() {
+
+    if (!order || !order.id || !order.photo) {
+        alert("Order details are missing. Please verify your account again.");
+        return;
+    }
+
+    if (!selectedMethod) {
+        alert("Please select a payment method first!");
+        return;
+    }
+
+    order.method = selectedMethod;
+
+    // SAVE DEMO OUTCOME FOR PROCESSING PAGE
+
+    const outcome = paymentMode === "ON" ? "success" : "failed";
+
+    try {
+        sessionStorage.setItem("yallaOrder", JSON.stringify(order));
+        sessionStorage.setItem("yallaOrderPhoto", order.photo);
+        sessionStorage.setItem("yallaDemoOutcome", outcome);
+        sessionStorage.setItem("yallaPaymentMode", paymentMode);
+    } catch(error) {
+        alert("Unable to save order details. Please try again.");
+        return;
+    }
+
+    const data = new URLSearchParams({
+        id: order.id,
+        playerName: order.playerName,
+        packageName: order.packageName,
+        diamonds: order.diamonds,
+        price: order.price,
+        method: selectedMethod,
+        outcome: outcome
+    });
+
+    location.href = "processing.html?" + data.toString();
+}
+
+</script>
+
+</body>
+</html>

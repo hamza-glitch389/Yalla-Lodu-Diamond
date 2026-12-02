@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Processing Order - Yalla Ludo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #090d1b;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.48)),
+        url("yalla.webp");
+    background-size: cover;
+    background-position: center 10%;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    height: 70px;
+    background: rgba(16,23,43,0.20);
+    border-bottom: 1px solid rgba(197,169,245,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+}
+
+.logo {
+    color: #f0dcff;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.processing-card {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(17,23,43,0.30);
+    border: 1px solid rgba(197,169,245,0.65);
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.25);
+    backdrop-filter: blur(3px);
+}
+
+/* PROFILE IMAGE */
+
+.profile-circle {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    padding: 4px;
+    background: linear-gradient(135deg,#43d9d0,#a77cff);
+    box-shadow: 0 0 30px rgba(67,217,208,.28);
+    overflow: hidden;
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #18283b;
+}
+
+.player-name {
+    color: #fff0c9;
+    font-size: 25px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    margin-bottom: 35px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+/* ROTATING CIRCLE */
+
+.spinner {
+    width: 58px;
+    height: 58px;
+    border: 4px solid rgba(180,155,230,.25);
+    border-top: 4px solid #d7baff;
+    border-right: 4px solid #43d9d0;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.processing-title {
+    color: #f0dcff;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.processing-subtitle {
+    color: #eeeeee;
+    font-size: 12px;
+    margin-top: 10px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+.dots {
+    display: inline-block;
+    width: 22px;
+    text-align: left;
+}
+
+footer {
+    text-align: center;
+    color: #eeeeee;
+    font-size: 11px;
+    padding: 18px;
+    background: rgba(0,0,0,0.12);
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+    body {
+        background-position: center 58%;
+        background-attachment: scroll;
+    }
+
+    header {
+        background: rgba(16,23,43,0.16);
+    }
+
+    .processing-card {
+        background: rgba(17,23,43,0.28);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ YALLA LUDO</div>
+</header>
+
+<div class="container">
+
+    <div class="processing-card" id="processingCard">
+
+        <div class="profile-circle">
+            <img id="profileImage" src="" alt="Player Picture">
+        </div>
+
+        <div class="player-name" id="playerName">
+            Player
+        </div>
+
+        <div class="spinner"></div>
+
+        <div class="processing-title">
+            Processing Your Order<span class="dots" id="dots">...</span>
+        </div>
+
+        <div class="processing-subtitle">
+            Please wait a moment...
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// GET ORDER DETAILS
+
+const params = new URLSearchParams(location.search);
+
+let order = null;
+
+try {
+    order = JSON.parse(
+        sessionStorage.getItem("yallaOrder") || "null"
+    );
+} catch(error) {
+    order = null;
+}
+
+// GET PLAYER PHOTO
+
+let photo = order?.photo ||
+    sessionStorage.getItem("yallaOrderPhoto") || "";
+
+let playerName = order?.playerName || "";
+
+// FALLBACK TO VERIFIED PLAYER
+
+if (!photo || !playerName) {
+    try {
+        const player = JSON.parse(
+            sessionStorage.getItem("yallaVerifiedPlayer") || "null"
+        );
+
+        if (player) {
+            photo = photo || player.photo || "";
+            playerName = playerName || player.name || "";
+        }
+    } catch(error) {}
+}
+
+// GET ON/OFF RESULT
+
+let outcome =
+    sessionStorage.getItem("yallaDemoOutcome") ||
+    params.get("outcome") ||
+    "";
+
+if (outcome !== "success" && outcome !== "failed") {
+    outcome = "";
+}
+
+// CHECK ORDER
+
+if (
+    !order ||
+    !order.id ||
+    !order.packageName ||
+    !order.method ||
+    !photo ||
+    !playerName ||
+    !outcome
+) {
+
+    document.getElementById("processingCard").innerHTML = `
+        <h2 style="color:#ffb9ca;margin-bottom:15px;">
+            Order Details Missing
+        </h2>
+
+        <p style="color:#fff;font-size:13px;">
+            Please return to the store and place your order again.
+        </p>
+
+        <button onclick="location.href='index.html'"
+        style="margin-top:22px;padding:13px 25px;border:0;
+        border-radius:7px;background:#c5a9f5;color:#171127;
+        font-weight:bold;cursor:pointer;">
+            BACK TO STORE
+        </button>
+    `;
+
+} else {
+
+    document.getElementById("profileImage").src = photo;
+
+    document.getElementById("playerName").innerText =
+        playerName;
+
+    // KEEP ORDER DETAILS
+
+    order.photo = photo;
+    order.playerName = playerName;
+
+    sessionStorage.setItem(
+        "yallaOrder",
+        JSON.stringify(order)
+    );
+
+    sessionStorage.setItem(
+        "yallaOrderPhoto",
+        photo
+    );
+
+    // ANIMATED DOTS
+
+    let dotCount = 0;
+
+    const dotsTimer = setInterval(() => {
+
+        dotCount = (dotCount + 1) % 4;
+
+        document.getElementById("dots").innerText =
+            ".".repeat(dotCount);
+
+    }, 400);
+
+    // REDIRECT AFTER 4 SECONDS
+
+    setTimeout(() => {
+
+        clearInterval(dotsTimer);
+
+        if (outcome === "success") {
+            location.href = "success.html";
+        } else {
+            location.href = "failed.html";
+        }
+
+    }, 4000);
+
+}
+
+</script>
+
+</body>
+</html>

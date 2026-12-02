@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yalla Ludo - Order Receipt</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #090d1b;
+    color: white;
+}
+
+header {
+    height: 70px;
+    background: #10172b;
+    border-bottom: 1px solid #6551a5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    color: #d7c5ff;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.receipt {
+    background: linear-gradient(145deg,#171f3b,#11172b);
+    border: 1px solid #6551a5;
+    border-radius: 18px;
+    padding: 25px 20px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+/* RECEIPT HEADER */
+
+.receipt-heading {
+    text-align: center;
+    padding-bottom: 22px;
+    border-bottom: 1px dashed #6551a5;
+}
+
+.receipt-heading h2 {
+    color: #d7c5ff;
+    font-size: 23px;
+}
+
+.receipt-heading p {
+    color: #9295aa;
+    font-size: 11px;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+/* STATUS */
+
+.status {
+    margin: 22px 0;
+    padding: 15px;
+    text-align: center;
+    background: #302817;
+    border: 1px solid #a0834e;
+    border-radius: 10px;
+}
+
+.status-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.status h3 {
+    color: #f1d99f;
+    font-size: 17px;
+}
+
+.status p {
+    color: #c6b995;
+    font-size: 11px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+/* PLAYER */
+
+.player-section {
+    text-align: center;
+    padding: 10px 0 22px;
+}
+
+.profile-circle {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 13px;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#43d9d0,#a77cff);
+    box-shadow: 0 0 22px rgba(67,217,208,.15);
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #18283b;
+}
+
+.player-name {
+    color: #f2e4b7;
+    font-size: 23px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.player-caption {
+    color: #77c9c8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+/* DETAILS */
+
+.section-title {
+    color: #c7b2ee;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 18px 0 13px;
+}
+
+.details {
+    background: #10172b;
+    border: 1px solid #343b5d;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #292f49;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #9295aa;
+    font-size: 12px;
+}
+
+.detail-value {
+    color: #e5dafa;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.price-value {
+    color: #f1d99f;
+    font-size: 17px;
+}
+
+/* DATE AND TIME */
+
+.date-box {
+    margin-top: 17px;
+    padding: 15px;
+    background: #141a30;
+    border: 1px solid #6551a5;
+    border-radius: 9px;
+}
+
+.date-box p {
+    color: #9295aa;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.date-box strong {
+    color: #d7c5ff;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+.receipt-footer {
+    text-align: center;
+    border-top: 1px dashed #6551a5;
+    margin-top: 22px;
+    padding-top: 20px;
+}
+
+.receipt-footer p {
+    color: #777f99;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.buttons button {
+    padding: 14px 8px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: linear-gradient(135deg,#d8c2ff,#9d7ad5);
+    border: none;
+    color: #171127;
+}
+
+.home-btn {
+    background: transparent;
+    border: 1px solid #6551a5;
+    color: #d7c5ff;
+}
+
+.error {
+    display: none;
+    text-align: center;
+    color: #ffb9ca;
+    padding: 25px 10px;
+    line-height: 1.7;
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    header, .buttons {
+        display: none;
+    }
+
+    .container {
+        margin: 0 auto;
+    }
+
+    .receipt {
+        background: white;
+        color: black;
+        box-shadow: none;
+        border: 1px solid #aaa;
+    }
+
+    .details, .date-box {
+        background: white;
+    }
+
+    .detail-label, .date-box p,
+    .receipt-footer p {
+        color: #555;
+    }
+
+    .detail-value, .player-name,
+    .receipt-heading h2 {
+        color: #222;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ YALLA LUDO</div>
+</header>
+
+<div class="container">
+
+    <div class="receipt">
+
+        <div id="receiptContent">
+
+            <div class="receipt-heading">
+                <h2>ORDER RECEIPT</h2>
+              
+            </div>
+
+            <div class="status">
+                <div class="status-icon"></div>
+                <h3>SEND SUCCESSFULLY</h3>
+               
+            </div>
+
+            <!-- PLAYER PROFILE -->
+
+            <div class="player-section">
+
+                <div class="profile-circle">
+                    <img id="profileImage" alt="Player Picture">
+                </div>
+
+                <div class="player-name" id="playerName">-</div>
+
+                <div class="player-caption">
+                
+                </div>
+
+            </div>
+
+            <!-- ORDER DETAILS -->
+
+            <div class="section-title">
+                ✦ ORDER INFORMATION
+            </div>
+
+            <div class="details">
+
+                <div class="detail-row">
+                    <span class="detail-label">Player ID</span>
+                    <span class="detail-value" id="playerID">-</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Package</span>
+                    <span class="detail-value" id="packageName">-</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Diamonds</span>
+                    <span class="detail-value" id="diamonds">-</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method</span>
+                    <span class="detail-value" id="method">-</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Total Price</span>
+                    <span class="detail-value price-value" id="price">-</span>
+                </div>
+
+            </div>
+
+            <!-- DATE AND TIME -->
+
+            <div class="date-box">
+                <p>ORDER DATE</p>
+                <strong id="orderDate">-</strong>
+
+                <p style="margin-top:13px;">ORDER TIME</p>
+                <strong id="orderTime">-</strong>
+            </div>
+
+            <div class="receipt-footer">
+                <p>
+                
+                    <br>
+                    Keep this receipt for your order reference.
+                    <br><br>
+                    © 2026 ALL RIGHTS RESERVED
+                </p>
+            </div>
+
+        </div>
+
+        <div class="error" id="errorBox">
+            <h2>Order Not Found</h2>
+            <p>Please return to the store and place your order again.</p>
+        </div>
+
+        <div class="buttons" id="receiptButtons">
+            <button class="print-btn" onclick="window.print()">
+                PRINT RECEIPT
+            </button>
+
+            <button class="home-btn" onclick="location.href='index.html'">
+                BACK TO STORE
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// GET ORDER DETAILS
+
+let order = null;
+
+try {
+    order = JSON.parse(
+        sessionStorage.getItem("yallaOrder") || "null"
+    );
+} catch(error) {
+    order = null;
+}
+
+// DISPLAY RECEIPT
+
+if (
+    !order ||
+    !order.id ||
+    !order.playerName ||
+    !order.packageName ||
+    !order.diamonds ||
+    !order.price ||
+    !order.method ||
+    !order.photo
+) {
+
+    document.getElementById("receiptContent").style.display = "none";
+    document.getElementById("receiptButtons").style.display = "none";
+    document.getElementById("errorBox").style.display = "block";
+
+} else {
+
+    document.getElementById("profileImage").src =
+        order.photo;
+
+    document.getElementById("playerName").innerText =
+        order.playerName;
+
+    document.getElementById("playerID").innerText =
+        order.id;
+
+    document.getElementById("packageName").innerText =
+        order.packageName;
+
+    document.getElementById("diamonds").innerText =
+        order.diamonds + " Diamonds";
+
+    document.getElementById("method").innerText =
+        order.method;
+
+    document.getElementById("price").innerText =
+        "Rs. " + order.price;
+
+    // DATE AND TIME
+
+    let orderDate = new Date();
+
+    try {
+        const savedDate = sessionStorage.getItem("yallaOrderDate");
+
+        if (savedDate) {
+            orderDate = new Date(savedDate);
+        } else {
+            sessionStorage.setItem(
+                "yallaOrderDate",
+                orderDate.toISOString()
+            );
+        }
+    } catch(error) {}
+
+    document.getElementById("orderDate").innerText =
+        orderDate.toLocaleDateString("en-PK", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+    document.getElementById("orderTime").innerText =
+        orderDate.toLocaleTimeString("en-PK", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+
+}
+
+</script>
+
+</body>
+</html>
